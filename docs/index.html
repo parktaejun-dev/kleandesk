@@ -49,7 +49,7 @@ header { border-bottom: 1px solid var(--bd); background: var(--bg); position: st
 .hero p { font-size: 16px; color: var(--sub); max-width: 680px; margin: 0 0 32px; }
 
 /* Download Cards */
-.dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; text-align: left; margin-bottom: 16px; }
+.dl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; text-align: left; margin-bottom: 16px; }
 .dl-card { background: var(--card); border: 1px solid var(--bd); border-radius: 12px; padding: 22px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; transition: border-color 150ms ease, transform 150ms ease; }
 .dl-card:hover { border-color: var(--acc); transform: translateY(-2px); }
 .dl-card.primary { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc-s); }
@@ -180,6 +180,15 @@ footer { border-top: 1px solid var(--bd); padding: 42px 0 54px; }
           <p>바탕화면을 돌아다니며 잔소리해 주는 10종 캐릭터 위젯만 단독으로 켜고 싶을 때 사용하세요. (.txt → .bat 변경)</p>
         </div>
         <a class="dl-btn" onclick="onDlClick()" href="https://github.com/parktaejun-dev/kleandesk/releases/download/v1.0/KleanDesk_WidgetOnly_v1.0_rename_to_bat.txt">위젯 전용 TXT 다운로드</a>
+      </div>
+
+      <div class="dl-card">
+        <div>
+          <div class="dl-tag">무매크로 · 분석/정리계획용</div>
+          <h3>엑셀 정리 템플릿 (.xlsx)</h3>
+          <p>매크로·외부연결·Power Query 없는 순수 수식 파일입니다. 파일 목록을 붙여넣으면 정리 후보를 자동 분류합니다. <strong>파일 자동 이동은 지원하지 않으며</strong> 분석·정리계획용입니다.</p>
+        </div>
+        <a class="dl-btn" onclick="onDlClick()" href="KleanDesk_folder_cleanup_template.xlsx" download>엑셀 템플릿 다운로드 (.xlsx)</a>
       </div>
     </div>
     <div class="stats-line">
