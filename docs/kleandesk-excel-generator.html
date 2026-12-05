@@ -54,7 +54,7 @@ footer { border-top:1px solid var(--bd); margin-top:48px; padding:26px 0 44px; c
       <div>
         <label for="folderPath">정리할 폴더 경로</label>
         <input id="folderPath" value="C:\Users\Public\Documents" autocomplete="off" spellcheck="false">
-        <div class="help">예: C:\Users\사용자이름\Desktop · D:\업무자료 · \\server\\share</div>
+        <div class="help">Windows 탐색기에서 대상 폴더를 연 뒤 주소창을 클릭하고 Ctrl+C, 여기에서 Ctrl+V 하세요. 예: C:\Users\사용자이름\Desktop</div>
       </div>
       <div>
         <label for="largeMB">대용량 기준(MB)</label>
@@ -68,6 +68,18 @@ footer { border-top:1px solid var(--bd); margin-top:48px; padding:26px 0 44px; c
     <div style="margin-top:18px"><button id="makeBtn" type="button">엑셀 템플릿 생성 및 다운로드</button></div>
     <div id="status" class="status" role="status"></div>
     <div class="notice"><strong>중요:</strong> 이 파일은 폴더를 읽기만 하고 자동 이동·삭제하지 않습니다. 처음 열 때 Excel의 데이터 연결/새로 고침 허용 확인이 뜰 수 있습니다. 다른 폴더를 스캔하려면 이 페이지에서 경로를 바꿔 새 파일을 다시 생성하세요.</div>
+  </section>
+
+  <section class="card">
+    <h2 style="font-size:18px;margin-bottom:8px">주소를 직접 입력하고 싶지 않다면</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><span><a href="KleanDesk_folder_cleanup_template.xlsx" download style="color:var(--acc);font-weight:800;text-decoration:underline">기본 엑셀 템플릿</a>을 먼저 다운로드합니다.</span></div>
+      <div class="step"><b>2</b><span>Excel에서 열고 <strong>데이터 &gt; 쿼리 및 연결</strong>을 누릅니다.</span></div>
+      <div class="step"><b>3</b><span><strong>KleanDesk_Files</strong>를 마우스 오른쪽 단추로 눌러 <strong>편집</strong>을 선택합니다.</span></div>
+      <div class="step"><b>4</b><span>오른쪽 <strong>적용된 단계</strong>에서 <strong>Source</strong> 옆 톱니바퀴를 누르고, <strong>찾아보기</strong>로 정리할 폴더를 선택합니다.</span></div>
+      <div class="step"><b>5</b><span>확인 후 <strong>닫기 및 로드</strong>를 누르면 경로를 직접 입력하지 않고 바꿀 수 있습니다.</span></div>
+    </div>
+    <div class="notice"><strong>왜 두 방식인가:</strong> 브라우저 폴더 선택창은 보안상 절대경로를 알려주지 않습니다. 그래서 빠른 방식은 “탐색기 주소 복사 → 생성”, 클릭만 하는 방식은 “기본 템플릿 → Excel Power Query 원본 폴더 다시 선택”입니다.</div>
   </section>
 
   <section class="card">
