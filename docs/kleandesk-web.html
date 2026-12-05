@@ -1,0 +1,1404 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'">
+<title>KleanDesk Web — 설치 없이 업무 파일 정리</title>
+<style>
+  :root{
+    --bg:#f5f6f7;
+    --surface:#ffffff;
+    --ink:#16181d;
+    --ink-2:#4b5563;
+    --ink-3:#8a929e;
+    --line:#e4e6ea;
+    --line-2:#eef0f2;
+    --accent:#0d6b5f;
+    --accent-ink:#0a554c;
+    --accent-soft:#e7f3f1;
+    --danger:#b3261e;
+    --danger-soft:#fdeceb;
+    --warn:#8a5a00;
+    --warn-soft:#fdf3e0;
+    --radius:12px;
+    --shadow:0 8px 24px rgba(16,24,40,.08);
+    --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--font);
+    background:var(--bg);
+    color:var(--ink);
+    font-size:14px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  [hidden]{display:none !important}
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  a{color:var(--accent-ink)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+
+  /* header */
+  .appbar{
+    position:sticky;top:0;z-index:40;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .appbar-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{
+    width:34px;height:34px;border-radius:9px;
+    background:var(--accent);color:#fff;
+    display:grid;place-items:center;
+    font-weight:800;font-size:17px;letter-spacing:-.03em;
+  }
+  .brand-name{font-weight:750;font-size:15.5px;letter-spacing:-.01em;line-height:1.2}
+  .brand-name span{color:var(--ink-3);font-weight:600}
+  .brand-sub{font-size:11.5px;color:var(--ink-3);line-height:1.3}
+  .pills{display:flex;gap:6px;flex-wrap:wrap}
+  .pill{
+    font-size:11.5px;font-weight:600;color:var(--ink-2);
+    border:1px solid var(--line);border-radius:99px;padding:4px 9px;background:#fff;
+  }
+  .pill.ok{color:var(--accent-ink);background:var(--accent-soft);border-color:#cfe7e3}
+
+  /* hero */
+  .hero{padding:64px 0 44px;max-width:720px}
+  .hero h1{
+    margin:0 0 16px;font-size:40px;line-height:1.24;letter-spacing:-.035em;font-weight:800;
+  }
+  .hero p{margin:0 0 26px;color:var(--ink-2);font-size:16.5px;line-height:1.65}
+  .hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .hero-note{margin:22px 0 0;font-size:12.5px;color:var(--ink-3)}
+  .features{display:flex;gap:20px;flex-wrap:wrap;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+  .features span{font-size:12.5px;color:var(--ink-3);font-weight:600;display:flex;align-items:center;gap:7px}
+  .features span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.75}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    border:1px solid var(--line);background:#fff;color:var(--ink);
+    padding:9px 14px;border-radius:10px;font-weight:650;font-size:13.5px;
+    transition:background .12s,border-color .12s,color .12s,transform .05s;
+    white-space:nowrap;
+  }
+  .btn:hover{border-color:#cfd4da;background:#fafbfc}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+  .btn.danger{color:var(--danger);border-color:#e9c3c0}
+  .btn.danger:hover{background:var(--danger-soft)}
+  .btn.ghost{background:transparent;border-color:transparent;color:var(--ink-2)}
+  .btn.ghost:hover{background:#eceef0;color:var(--ink)}
+  .btn.lg{padding:13px 22px;font-size:15px;border-radius:12px}
+  .btn.sm{padding:7px 11px;font-size:12.5px;border-radius:8px}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
+    outline:2px solid var(--accent);outline-offset:2px
+  }
+
+  /* workspace */
+  .workspace{padding-bottom:72px}
+  .folderbar{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:16px 20px;margin-bottom:14px;
+  }
+  .folder-id{min-width:0}
+  .folder-label{font-size:11.5px;font-weight:700;color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase}
+  .folder-name{font-size:16px;font-weight:750;letter-spacing:-.01em;margin-top:2px;word-break:break-all}
+  .folder-meta{display:flex;align-items:center;gap:8px;margin-top:5px;flex-wrap:wrap}
+  .badge{font-size:11px;font-weight:700;border-radius:6px;padding:3px 7px;background:var(--line-2);color:var(--ink-2)}
+  .badge.ro{background:var(--warn-soft);color:var(--warn)}
+  .badge.rw{background:var(--accent-soft);color:var(--accent-ink)}
+  .folder-actions{display:flex;gap:6px;flex-shrink:0}
+  .busystrip{height:2px;background:transparent;overflow:hidden;border-radius:99px;margin:-4px 0 12px}
+  .busystrip.on{background:var(--line-2)}
+  .busystrip.on i{display:block;height:100%;width:36%;background:var(--accent);animation:slide 1.1s linear infinite}
+  @keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(320%)}}
+  .busytext{font-size:12px;color:var(--ink-3);margin:0 0 10px 2px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
+  .stat{
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px 13px;
+    min-width:0;
+  }
+  .stat .k{font-size:11.5px;font-weight:700;color:var(--ink-3);letter-spacing:.02em}
+  .stat .v{font-size:25px;font-weight:780;letter-spacing:-.03em;line-height:1.2;margin-top:5px;white-space:nowrap}
+  .stat .s{font-size:11.5px;color:var(--ink-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat.hot .v{color:var(--danger)}
+
+  /* options */
+  .opts{
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    margin-bottom:18px;padding:0 18px;
+  }
+  .opts summary{
+    cursor:pointer;list-style:none;padding:13px 0;font-size:13px;font-weight:700;color:var(--ink-2);
+    display:flex;align-items:center;gap:8px;
+  }
+  .opts summary::-webkit-details-marker{display:none}
+  .opts summary::before{content:"›";display:inline-block;transition:transform .15s;color:var(--ink-3);font-size:16px}
+  .opts[open] summary::before{transform:rotate(90deg)}
+  .opt-grid{display:flex;flex-wrap:wrap;gap:10px 22px;padding:2px 0 16px;font-size:13px;color:var(--ink-2)}
+  .opt-grid label{display:flex;align-items:center;gap:7px}
+  .opt-grid select,.opt-grid input[type=text]{
+    border:1px solid var(--line);border-radius:7px;padding:5px 8px;background:#fff;font-size:12.5px
+  }
+  .opt-grid input[type=text]{width:130px}
+  input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px;margin:0}
+
+  /* panel */
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .panel-head{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
+    border-bottom:1px solid var(--line);padding:0 14px;
+  }
+  .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+  .tab{
+    border:0;background:transparent;padding:13px 10px;font-size:13px;font-weight:650;color:var(--ink-3);
+    border-bottom:2px solid transparent;white-space:nowrap;
+  }
+  .tab:hover{color:var(--ink-2)}
+  .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+  .tab .n{font-size:11px;color:var(--ink-3);margin-left:4px;font-weight:700}
+  .tab[aria-selected="true"] .n{color:var(--accent-ink)}
+  .panel-tools{padding:7px 0;display:flex;gap:6px;flex-shrink:0}
+  .panel-body{min-height:120px}
+
+  .table-wrap{overflow:auto;max-height:560px}
+  table{width:100%;border-collapse:collapse;table-layout:auto}
+  thead th{
+    position:sticky;top:0;z-index:2;background:#fbfcfc;
+    text-align:left;font-size:11.5px;font-weight:700;color:var(--ink-3);
+    padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  tbody td{padding:10px 12px;border-bottom:1px solid var(--line-2);vertical-align:middle;font-size:13px}
+  tbody tr:hover td{background:#fafcfb}
+  tbody tr.sel td{background:var(--accent-soft)}
+  .c-check{width:36px}
+  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-2)}
+  .pname{font-weight:650;word-break:break-all}
+  .ppath{font-size:11.5px;color:var(--ink-3);margin-top:1px;word-break:break-all}
+  .note{font-size:12px;color:var(--ink-3);white-space:nowrap}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--line-2);color:var(--ink-2)}
+  .tag.warn{background:var(--warn-soft);color:var(--warn)}
+  .tag.hot{background:var(--danger-soft);color:var(--danger)}
+  tr.grp td{background:#f7faf9;border-bottom:1px solid var(--line);font-size:12px;color:var(--ink-2);font-weight:650}
+  tr.grp .gsub{color:var(--ink-3);font-weight:500;margin-left:8px}
+  .empty{
+    padding:56px 24px;text-align:center;color:var(--ink-3);font-size:13.5px;
+  }
+  .empty strong{display:block;color:var(--ink-2);font-size:14.5px;margin-bottom:4px}
+  .more{display:flex;justify-content:center;padding:14px;border-top:1px solid var(--line-2)}
+
+  /* action bar */
+  .actionbar{
+    position:sticky;bottom:16px;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:11px 14px;box-shadow:var(--shadow);margin-top:14px;
+  }
+  .selcount{font-size:13px;font-weight:700;color:var(--ink-2)}
+  .selcount b{color:var(--accent-ink)}
+  .actionbar-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+  /* security */
+  .security{
+    margin-top:34px;border:1px solid var(--line);border-radius:14px;background:#fbfcfc;padding:22px 24px;
+  }
+  .security h2{margin:0 0 4px;font-size:14px;font-weight:750;letter-spacing:-.01em}
+  .security p{margin:0 0 14px;font-size:12.5px;color:var(--ink-3)}
+  .sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .sec-grid h3{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--ink-2)}
+  .sec-grid ul{margin:0;padding-left:17px;font-size:12.5px;color:var(--ink-2)}
+  .sec-grid li{margin:2px 0}
+
+  /* dialog */
+  dialog{
+    border:0;border-radius:16px;padding:0;width:min(620px,calc(100vw - 32px));
+    box-shadow:0 24px 64px rgba(16,24,40,.24);color:var(--ink);
+  }
+  dialog::backdrop{background:rgba(16,24,40,.42)}
+  .dlg-inner{padding:24px 26px}
+  .dlg-inner h2{margin:0 0 6px;font-size:19px;font-weight:780;letter-spacing:-.02em}
+  .dlg-sub{margin:0 0 18px;color:var(--ink-3);font-size:13px}
+  .dlg-body{font-size:13.5px;color:var(--ink-2);line-height:1.65}
+  .dlg-body code{background:var(--line-2);padding:1px 5px;border-radius:4px;font-size:12.5px}
+  .dlg-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}
+  .preview{margin-top:16px;border:1px solid var(--line);border-radius:10px;max-height:260px;overflow:auto}
+  .preview table{margin:0}
+  .preview td{padding:7px 10px;font-size:12px}
+  .preview .from{color:var(--ink-3);text-decoration:line-through}
+  .preview .to{font-weight:650}
+  .preview .arrow{color:var(--ink-3);padding:0 4px}
+  .rn-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;font-size:13px}
+  .rn-opts label{display:flex;align-items:center;gap:7px}
+  .rn-opts .full{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+  .rn-opts input[type=text]{border:1px solid var(--line);border-radius:7px;padding:6px 9px;flex:1;min-width:120px}
+
+  /* toast */
+  #toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);
+    background:#1d2127;color:#fff;font-size:13px;font-weight:600;
+    padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;
+    transition:opacity .18s,transform .18s;z-index:80;max-width:calc(100vw - 40px);
+  }
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  #toast.err{background:var(--danger)}
+
+  footer{border-top:1px solid var(--line);margin-top:8px;padding:22px 0 40px;color:var(--ink-3);font-size:12px}
+
+  @media (max-width:900px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .hero h1{font-size:32px}
+    .sec-grid{grid-template-columns:1fr}
+    .folderbar{flex-direction:column;align-items:flex-start}
+    .actionbar{flex-direction:column;align-items:stretch}
+    .actionbar-actions{justify-content:flex-end}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 16px}
+    .hero{padding-top:40px}
+    .hero h1{font-size:27px}
+    .stats{grid-template-columns:1fr 1fr}
+    .rn-opts{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="wrap appbar-in">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">K</div>
+      <div>
+        <div class="brand-name">KleanDesk <span>Web</span></div>
+        <div class="brand-sub">설치 없는 업무 파일 정리</div>
+      </div>
+    </div>
+    <div class="pills">
+      <span class="pill ok">오프라인</span>
+      <span class="pill">설치 없음</span>
+      <span class="pill">v1.0</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="hero">
+    <h1>업무 PC의 파일을,<br>설치 없이 정리합니다.</h1>
+    <p>브라우저에서 폴더를 고르면 중복·대용량·오래된 파일을 찾아냅니다. 파일은 이 PC 밖으로 나가지 않습니다.</p>
+    <div class="hero-actions">
+      <button class="btn primary lg" id="pickBtn">폴더 선택</button>
+      <button class="btn lg ghost" id="demoBtn">예시 화면 보기</button>
+    </div>
+    <p class="hero-note">Edge · Chrome 권장 &nbsp;·&nbsp; 관리자 권한 불필요 &nbsp;·&nbsp; 네트워크 통신 없음 &nbsp;·&nbsp; 폴더 쓰기 권한은 한 번만 요청</p>
+    <div class="features">
+      <span>중복 탐지</span>
+      <span>대용량 · 빈 파일</span>
+      <span>이름 패턴 정리</span>
+      <span>격리 후 복원</span>
+      <span>보고서 CSV · TXT</span>
+    </div>
+  </section>
+
+  <section class="workspace" id="workspace" hidden>
+    <div class="folderbar">
+      <div class="folder-id">
+        <div class="folder-label">선택한 폴더</div>
+        <div class="folder-name" id="folderName">—</div>
+        <div class="folder-meta">
+          <span class="badge" id="modeBadge">읽기 전용</span>
+          <span class="badge" id="countBadge">0개 파일</span>
+          <span class="badge" id="batchBadge" hidden>복원 가능</span>
+        </div>
+      </div>
+      <div class="folder-actions">
+        <button class="btn sm ghost" id="restoreBtn" hidden>복원</button>
+        <button class="btn sm ghost" id="repickBtn">폴더 변경</button>
+        <button class="btn sm" id="rescanBtn">다시 스캔</button>
+      </div>
+    </div>
+
+    <div class="busystrip" id="busyStrip"><i></i></div>
+    <p class="busytext" id="busyText" hidden></p>
+
+    <div class="stats" id="stats">
+      <div class="stat"><div class="k">전체 파일</div><div class="v" id="stTotal">0</div><div class="s" id="stTotalSize">0 B</div></div>
+      <div class="stat hot"><div class="k">중복 후보</div><div class="v" id="stDup">0</div><div class="s" id="stDupSub">낭비 0 B</div></div>
+      <div class="stat"><div class="k">대용량</div><div class="v" id="stLarge">0</div><div class="s" id="stLargeSub">기준 100 MB</div></div>
+      <div class="stat"><div class="k">빈 파일</div><div class="v" id="stEmpty">0</div><div class="s">0 바이트</div></div>
+      <div class="stat"><div class="k">오래된 파일</div><div class="v" id="stOld">0</div><div class="s" id="stOldSub">기준 3년</div></div>
+    </div>
+
+    <details class="opts" id="optsBox">
+      <summary>분석 기준 바꾸기</summary>
+      <div class="opt-grid">
+        <label>오래된 파일
+          <select id="optYears">
+            <option value="1">1년</option>
+            <option value="3" selected>3년</option>
+            <option value="5">5년</option>
+          </select>
+        </label>
+        <label>대용량
+          <select id="optLarge">
+            <option value="50">50 MB</option>
+            <option value="100" selected>100 MB</option>
+            <option value="500">500 MB</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="optCopy" checked> 이름 패턴(최종·복사본·(1)) 수집</label>
+        <label><input type="checkbox" id="optSens"> 민감정보 검사 (텍스트 파일만)</label>
+      </div>
+    </details>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="tabs" role="tablist" id="tabs">
+          <button class="tab" role="tab" data-tab="all" aria-selected="true">전체 <span class="n" id="nAll">0</span></button>
+          <button class="tab" role="tab" data-tab="duplicates" aria-selected="false">중복 <span class="n" id="nDup">0</span></button>
+          <button class="tab" role="tab" data-tab="large" aria-selected="false">대용량 <span class="n" id="nLarge">0</span></button>
+          <button class="tab" role="tab" data-tab="empty" aria-selected="false">빈 파일 <span class="n" id="nEmpty">0</span></button>
+          <button class="tab" role="tab" data-tab="old" aria-selected="false">오래된 <span class="n" id="nOld">0</span></button>
+          <button class="tab" role="tab" data-tab="copyName" aria-selected="false">이름 패턴 <span class="n" id="nCopy">0</span></button>
+          <button class="tab" role="tab" data-tab="sensitive" aria-selected="false">민감정보 <span class="n" id="nSens">0</span></button>
+        </div>
+        <div class="panel-tools" id="tabTools"></div>
+      </div>
+      <div class="panel-body" id="tabBody"></div>
+    </div>
+
+    <div class="actionbar">
+      <div class="selcount"><b id="selCount">0</b>개 선택</div>
+      <div class="actionbar-actions">
+        <button class="btn sm ghost" id="exportBtn">보고서 내보내기</button>
+        <button class="btn sm" id="renameBtn" disabled>이름 일괄 변경</button>
+        <button class="btn sm danger" id="quarantineBtn" disabled>격리 이동</button>
+      </div>
+    </div>
+
+    <section class="security">
+      <h2>안전하게 동작하는 방식</h2>
+      <p>이 파일은 설치 프로그램이 아니라, 브라우저에서 여는 HTML 문서 한 장입니다.</p>
+      <div class="sec-grid">
+        <div>
+          <h3>하는 것</h3>
+          <ul>
+            <li>선택한 폴더 안의 파일 목록·크기·수정일 읽기</li>
+            <li>중복 후보 탐지, 대용량·빈 파일·오래된 파일 분류</li>
+            <li>선택한 파일을 <code>_정리격리_…</code> 폴더로 이동 (삭제 아님)</li>
+            <li>이름 변경 전 미리보기, 보고서 CSV/TXT 저장</li>
+          </ul>
+        </div>
+        <div>
+          <h3>하지 않는 것</h3>
+          <ul>
+            <li>외부 서버 전송·다운로드·업데이트 확인 (네트워크 요청 0건)</li>
+            <li>선택한 폴더 밖의 파일 접근</li>
+            <li>영구 삭제, 레지스트리·서비스·예약 작업 등록</li>
+            <li>HWP·DOCX 본문 파싱, .lnk 바로가기 대상 해석</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <footer>
+    KleanDesk Web 1.0 · MIT License · 단일 HTML · 오프라인 전용
+  </footer>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="askDlg">
+  <form method="dialog" class="dlg-inner">
+    <h2 id="askTitle">확인</h2>
+    <div class="dlg-body" id="askBody"></div>
+    <div class="dlg-actions">
+      <button value="cancel" class="btn">취소</button>
+      <button value="ok" class="btn primary" id="askOk">확인</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="renameDlg">
+  <form method="dialog" class="dlg-inner">
+    <h2>이름 일괄 변경</h2>
+    <p class="dlg-sub" id="rnSub">선택한 파일의 새 이름을 미리 확인한 뒤 적용합니다.</p>
+    <div class="rn-opts">
+      <label><input type="checkbox" id="rnDate" checked> 수정일 접두 (YYYYMMDD_)</label>
+      <label><input type="checkbox" id="rnStrip" checked> 패턴 제거 ((1)·복사본·최종)</label>
+      <label><input type="checkbox" id="rnNum"> 일련번호 (01_, 02_ …)</label>
+      <div class="full">
+        <input type="text" id="rnFind" placeholder="찾을 문자열">
+        <input type="text" id="rnRepl" placeholder="바꿀 문자열">
+      </div>
+    </div>
+    <div class="preview" id="rnPreview"></div>
+    <div class="dlg-actions">
+      <button value="cancel" class="btn">취소</button>
+      <button type="button" class="btn primary" id="rnApply">적용</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="exportDlg">
+  <form method="dialog" class="dlg-inner">
+    <h2>보고서 내보내기</h2>
+    <p class="dlg-sub">분석 결과를 파일로 저장합니다. 저장 위치는 브라우저의 다운로드 폴더입니다.</p>
+    <div class="dlg-body" style="display:grid;gap:8px">
+      <button type="button" class="btn" id="expFindings">정리 후보 목록 (CSV)</button>
+      <button type="button" class="btn" id="expAll">전체 파일 목록 (CSV)</button>
+      <button type="button" class="btn" id="expTree">폴더 구조 (TXT)</button>
+    </div>
+    <div class="dlg-actions">
+      <button value="cancel" class="btn">닫기</button>
+    </div>
+  </form>
+</dialog>
+
+<input type="file" id="fallbackInput" webkitdirectory multiple hidden>
+
+<script>
+(function(){
+'use strict';
+
+var $ = function(s,r){ return (r||document).querySelector(s); };
+var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+var APP = { name:'KleanDesk Web', version:'1.0' };
+var PAGE = 200;
+var SKIP = {'$RECYCLE.BIN':1,'System Volume Information':1,'$Recycle.Bin':1};
+var COPY_RE = /(\(\d+\)|복사본|사본|최종|최최종|진짜\s*최종|수정본|_v\d+|final|copy)/i;
+var TEXT_EXT = {'txt':1,'csv':1,'md':1,'log':1,'json':1,'xml':1,'html':1,'htm':1};
+
+var state = {
+  root:null, rootName:'', readOnly:true, demo:false,
+  entries:[], byId:{}, hashCache:{},
+  findings:{duplicates:[],large:[],empty:[],old:[],copyName:[],sensitive:[]},
+  selected:{}, selCount:0,
+  tab:'all', page:1, visible:[], batches:[],
+  opts:{oldYears:3, largeMB:100, copyNames:true, sensitive:false},
+  busy:false
+};
+
+/* ---------- utilities ---------- */
+function tick(){ return new Promise(function(r){ setTimeout(r,0); }); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function fmtBytes(n){
+  if(n===0) return '0 B';
+  if(n<1024) return n+' B';
+  var u=['KB','MB','GB','TB'], i=-1;
+  do{ n/=1024; i++; }while(n>=1024 && i<u.length-1);
+  return (n>=10 ? n.toFixed(1) : n.toFixed(2)) + ' ' + u[i];
+}
+function fmtDate(ts){
+  if(!ts) return '—';
+  var d=new Date(ts);
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function ext(name){ var i=name.lastIndexOf('.'); return i>0 ? name.slice(i+1).toLowerCase() : ''; }
+function stem(name){ var i=name.lastIndexOf('.'); return i>0 ? name.slice(0,i) : name; }
+function dirOf(path){ var i=path.lastIndexOf('/'); return i<0 ? '' : path.slice(0,i); }
+function stamp(){
+  var d=new Date();
+  return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'_'
+    + String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0');
+}
+function toast(msg, kind){
+  var t=$('#toast');
+  t.textContent=msg;
+  t.className='on'+(kind==='err'?' err':'');
+  clearTimeout(toast._t);
+  toast._t=setTimeout(function(){ t.className=''; }, 3200);
+}
+function download(name, text, type){
+  var blob=new Blob([text],{type:type||'text/plain;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url; a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); },1500);
+}
+function csvCell(v){
+  var s=String(v==null?'':v);
+  return '"'+s.replace(/"/g,'""')+'"';
+}
+function hashBytes(bytes, seed){
+  var h1=0xdeadbeef ^ (seed||0), h2=0x41c6ce57 ^ (seed||0);
+  for(var i=0;i<bytes.length;i++){
+    var c=bytes[i];
+    h1=Math.imul(h1 ^ c, 2654435761);
+    h2=Math.imul(h2 ^ c, 1597334677);
+  }
+  h1=Math.imul(h1 ^ (h1>>>16), 2246822507) ^ Math.imul(h2 ^ (h2>>>13), 3266489909);
+  h2=Math.imul(h2 ^ (h2>>>16), 2246822507) ^ Math.imul(h1 ^ (h1>>>13), 3266489909);
+  return (h2>>>0).toString(16).padStart(8,'0')+(h1>>>0).toString(16).padStart(8,'0');
+}
+async function sha256(buf){
+  if(!(window.crypto && window.crypto.subtle)) return null;
+  try{
+    var d=await crypto.subtle.digest('SHA-256', buf);
+    return Array.prototype.map.call(new Uint8Array(d), function(b){ return b.toString(16).padStart(2,'0'); }).join('');
+  }catch(e){ return null; }
+}
+function mapLimit(items, limit, fn){
+  var i=0;
+  var n=Math.min(limit, items.length);
+  var workers=[];
+  for(var w=0; w<n; w++){
+    workers.push((async function(){
+      while(i<items.length){
+        var idx=i++;
+        await fn(items[idx], idx);
+      }
+    })());
+  }
+  return Promise.all(workers);
+}
+
+/* ---------- dom helpers ---------- */
+function setBusy(on, msg){
+  state.busy=on;
+  $('#busyStrip').classList.toggle('on', on);
+  var el=$('#busyText');
+  el.hidden=!on;
+  if(msg) el.textContent=msg;
+}
+function ask(opts){
+  return new Promise(function(resolve){
+    var d=$('#askDlg');
+    $('#askTitle').textContent=opts.title;
+    $('#askBody').innerHTML=opts.body;
+    $('#askOk').textContent=opts.okText||'확인';
+    $('#askOk').className='btn '+(opts.danger?'danger':'primary');
+    d.returnValue='';
+    d.onclose=function(){ resolve(d.returnValue==='ok'); };
+    d.showModal();
+  });
+}
+function selectedEntries(){
+  var out=[];
+  for(var id in state.selected){ if(state.selected[id] && state.byId[id]) out.push(state.byId[id]); }
+  return out;
+}
+function isSelected(id){ return !!state.selected[id]; }
+function setSelected(id, on){ if(on) state.selected[id]=1; else delete state.selected[id]; state.selCount=Object.keys(state.selected).length; }
+function clearSelection(){ state.selected={}; state.selCount=0; }
+
+/* ---------- scan ---------- */
+async function walk(dir, prefix, depth, out, onProgress){
+  var it;
+  try{ it = dir.entries ? dir.entries() : dir.values(); }catch(e){ return; }
+  try{
+    for await (var item of it){
+      var name, h;
+      if(Array.isArray(item)){ name=item[0]; h=item[1]; }
+      else { h=item; name=item.name; }
+      if(h.kind==='directory'){
+        if(SKIP[name] || name.indexOf('_정리격리_')===0) continue;
+        if(depth>=20) continue;
+        await walk(h, prefix+name+'/', depth+1, out, onProgress);
+      }else{
+        var f=null;
+        try{ f=await h.getFile(); }catch(e){ continue; }
+        out.push({ id:'', handle:h, parent:dir, path:prefix+name, name:name, size:f.size, mtime:f.lastModified, file:f });
+        if(out.length % 150 === 0){ onProgress(out.length); await tick(); }
+        if(out.length>=100000) return;
+      }
+    }
+  }catch(e){
+    console.warn('walk skipped:', prefix, e);
+  }
+}
+function indexEntries(list){
+  var byId={};
+  list.forEach(function(e,i){ e.id='f'+i; byId[e.id]=e; });
+  return byId;
+}
+async function findBatches(){
+  state.batches=[];
+  if(!state.root || !state.root.entries) return;
+  try{
+    for await (var item of state.root.entries()){
+      var name=Array.isArray(item)?item[0]:item.name;
+      var h=Array.isArray(item)?item[1]:item;
+      if(h.kind!=='directory' || name.indexOf('_정리격리_')!==0) continue;
+      try{
+        var fh=await h.getFileHandle('_격리목록.json');
+        var f=await fh.getFile();
+        var m=JSON.parse(await f.text());
+        if(m && m.items) state.batches.push({ name:name, handle:h, manifest:m });
+      }catch(e){}
+    }
+  }catch(e){}
+}
+async function scanHandle(handle){
+  state.demo=false;
+  state.root=handle;
+  state.rootName=handle.name || '선택한 폴더';
+  state.entries=[]; state.byId={}; state.hashCache={}; state.batches=[];
+  clearSelection();
+  state.readOnly=true;
+  try{
+    if(handle.queryPermission){
+      var p=await handle.queryPermission({mode:'readwrite'});
+      if(p==='granted') state.readOnly=false;
+      else{
+        try{
+          var r=await handle.requestPermission({mode:'readwrite'});
+          if(r==='granted') state.readOnly=false;
+        }catch(e){ state.readOnly=true; }
+      }
+    }
+  }catch(e){ state.readOnly=true; }
+
+  showWorkspace();
+  setBusy(true,'폴더를 읽는 중…');
+  var out=[];
+  try{
+    await walk(handle,'',0,out,function(n){ setBusy(true,'폴더를 읽는 중… '+n.toLocaleString()+'개'); });
+  }catch(e){
+    console.error(e);
+    setBusy(false);
+    toast('폴더를 읽지 못했습니다: '+e.message,'err');
+    return;
+  }
+  state.entries=out;
+  state.byId=indexEntries(out);
+  await findBatches();
+  setBusy(false);
+  updateFolderBar();
+  await runAnalysis();
+}
+async function scanFiles(fileList){
+  var files=Array.prototype.slice.call(fileList||[]);
+  if(!files.length) return;
+  state.demo=false; state.root=null;
+  var first=files[0].webkitRelativePath || files[0].name;
+  state.rootName=first.split('/')[0] || '선택한 폴더';
+  state.readOnly=true;
+  var entries=files.map(function(f,i){
+    var p=f.webkitRelativePath||f.name;
+    var parts=p.split('/');
+    if(parts.length>1) parts.shift();
+    return { id:'f'+i, handle:null, parent:null, path:parts.join('/')||f.name, name:f.name, size:f.size, mtime:f.lastModified, file:f };
+  });
+  state.entries=entries;
+  state.byId=indexEntries(entries);
+  state.hashCache={}; state.batches=[]; clearSelection();
+  showWorkspace();
+  updateFolderBar();
+  await runAnalysis();
+}
+function showWorkspace(){
+  $('#hero').hidden=true;
+  $('#workspace').hidden=false;
+  window.scrollTo(0,0);
+}
+function updateFolderBar(){
+  $('#folderName').textContent=state.rootName;
+  var mb=$('#modeBadge');
+  if(state.demo){ mb.textContent='예시 모드'; mb.className='badge ro'; }
+  else if(state.readOnly){ mb.textContent='읽기 전용'; mb.className='badge ro'; }
+  else { mb.textContent='쓰기 가능'; mb.className='badge rw'; }
+  $('#countBadge').textContent=state.entries.length.toLocaleString()+'개 파일';
+  var hasBatch=state.batches.length>0 && !state.demo;
+  $('#batchBadge').hidden=!hasBatch;
+  $('#restoreBtn').hidden=!hasBatch;
+}
+
+/* ---------- analysis ---------- */
+async function hashFile(e){
+  var key=e.id+':'+e.size+':'+e.mtime;
+  if(state.hashCache[key]) return state.hashCache[key];
+  var f=e.file || (e.handle ? await e.handle.getFile() : null);
+  if(!f){ return {hash:'missing',mode:'none'}; }
+  var out;
+  if(f.size<=8*1024*1024){
+    var buf=await f.arrayBuffer();
+    var s=await sha256(buf);
+    out = s ? {hash:s,mode:'sha256'} : {hash:hashBytes(new Uint8Array(buf),0),mode:'fast'};
+  }else{
+    var S=1024*1024;
+    var ranges=[[0,S],[Math.max(0,(f.size>>1)-(S>>1)),S],[Math.max(0,f.size-S),S]];
+    var acc=String(f.size);
+    for(var i=0;i<ranges.length;i++){
+      var b=new Uint8Array(await f.slice(ranges[i][0], ranges[i][0]+ranges[i][1]).arrayBuffer());
+      acc+=':'+hashBytes(b,0);
+    }
+    out={hash:acc,mode:'sample'};
+  }
+  state.hashCache[key]=out;
+  return out;
+}
+async function findDuplicates(){
+  if(state.demo){
+    var map={};
+    state.entries.forEach(function(e){
+      if(!e.dupKey) return;
+      if(!map[e.dupKey]) map[e.dupKey]={files:[],size:e.size};
+      map[e.dupKey].files.push(e);
+    });
+    var demo=[];
+    for(var k in map){
+      var g=map[k];
+      if(g.files.length<2) continue;
+      g.files.sort(function(a,b){ return b.mtime-a.mtime; });
+      g.wasted=g.size*(g.files.length-1);
+      g.mode='demo';
+      demo.push(g);
+    }
+    demo.sort(function(a,b){ return b.wasted-a.wasted; });
+    return demo;
+  }
+  var bySize={};
+  state.entries.forEach(function(e){
+    if(e.size<=0) return;
+    (bySize[e.size] || (bySize[e.size]=[])).push(e);
+  });
+  var cands=[];
+  for(var s in bySize){ if(bySize[s].length>1) cands=cands.concat(bySize[s]); }
+  if(!cands.length) return [];
+  var groups={};
+  var done=0;
+  await mapLimit(cands, 4, async function(e){
+    var r=await hashFile(e);
+    var key=r.mode+':'+r.hash;
+    if(!groups[key]) groups[key]={hash:r.hash,mode:r.mode,files:[]};
+    groups[key].files.push(e);
+    done++;
+    if(done%16===0){ setBusy(true,'중복 검사 중… '+done+'/'+cands.length); await tick(); }
+  });
+  var out=[];
+  for(var gk in groups){
+    var g=groups[gk];
+    if(g.files.length<2) continue;
+    g.files.sort(function(a,b){ return b.mtime-a.mtime; });
+    g.wasted=g.files[0].size*(g.files.length-1);
+    out.push(g);
+  }
+  out.sort(function(a,b){ return b.wasted-a.wasted; });
+  return out;
+}
+async function findSensitive(){
+  if(state.demo) return state.entries.filter(function(e){ return e.hits; });
+  var pats=[
+    ['주민등록번호', /\b\d{6}\s?[-–]\s?[1-4]\d{6}\b/g],
+    ['휴대전화', /\b01[016789]\s?[-–]?\s?\d{3,4}\s?[-–]?\s?\d{4}\b/g],
+    ['이메일', /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g]
+  ];
+  var targets=state.entries.filter(function(e){
+    return TEXT_EXT[ext(e.name)] && e.size>0 && e.size<2*1024*1024;
+  }).slice(0,3000);
+  var out=[];
+  var done=0;
+  await mapLimit(targets, 4, async function(e){
+    try{
+      var t=await e.file.text();
+      var hits={};
+      pats.forEach(function(p){
+        var m=t.match(p[1]);
+        if(m && m.length) hits[p[0]]=m.length;
+      });
+      if(Object.keys(hits).length) out.push({ e:e, hits:hits });
+    }catch(err){}
+    done++;
+    if(done%20===0){ setBusy(true,'민감정보 검사 중… '+done+'/'+targets.length); await tick(); }
+  });
+  return out;
+}
+async function runAnalysis(){
+  if(!state.entries.length){ renderAll(); return; }
+  setBusy(true,'분석 중…');
+  try{
+    var now=Date.now();
+    var oldMs=state.opts.oldYears*365*86400000;
+    var largeB=state.opts.largeMB*1048576;
+    var f=state.findings;
+    f.large=state.entries.filter(function(e){ return e.size>largeB; }).sort(function(a,b){ return b.size-a.size; });
+    f.empty=state.entries.filter(function(e){ return e.size===0; });
+    f.old=state.entries.filter(function(e){ return e.mtime<now-oldMs; }).sort(function(a,b){ return a.mtime-b.mtime; });
+    f.copyName=state.opts.copyNames ? state.entries.filter(function(e){ return COPY_RE.test(stem(e.name)); }) : [];
+    f.duplicates=await findDuplicates();
+    f.sensitive=state.opts.sensitive ? await findSensitive() : [];
+    state.page=1;
+  }catch(e){
+    console.error(e);
+    toast('분석 중 오류: '+e.message,'err');
+  }finally{
+    setBusy(false);
+  }
+  renderAll();
+}
+
+/* ---------- render ---------- */
+function renderAll(){
+  renderStats();
+  renderTabs();
+  renderTable();
+  renderActionbar();
+  updateFolderBar();
+}
+function renderStats(){
+  var total=state.entries.length;
+  var totalSize=state.entries.reduce(function(a,e){ return a+e.size; },0);
+  var dupFiles=0, dupWaste=0;
+  state.findings.duplicates.forEach(function(g){
+    dupFiles+=g.files.length;
+    dupWaste+=g.wasted||0;
+  });
+  $('#stTotal').textContent=total.toLocaleString();
+  $('#stTotalSize').textContent=fmtBytes(totalSize);
+  $('#stDup').textContent=dupFiles.toLocaleString();
+  $('#stDupSub').textContent='낭비 '+fmtBytes(dupWaste);
+  $('#stLarge').textContent=state.findings.large.length.toLocaleString();
+  $('#stLargeSub').textContent='기준 '+state.opts.largeMB+' MB';
+  $('#stEmpty').textContent=state.findings.empty.length.toLocaleString();
+  $('#stOld').textContent=state.findings.old.length.toLocaleString();
+  $('#stOldSub').textContent='기준 '+state.opts.oldYears+'년';
+}
+function tabCount(tab){
+  switch(tab){
+    case 'all': return state.entries.length;
+    case 'duplicates': return state.findings.duplicates.reduce(function(a,g){ return a+g.files.length; },0);
+    case 'large': return state.findings.large.length;
+    case 'empty': return state.findings.empty.length;
+    case 'old': return state.findings.old.length;
+    case 'copyName': return state.findings.copyName.length;
+    case 'sensitive': return state.findings.sensitive.length;
+  }
+  return 0;
+}
+function renderTabs(){
+  $('#nAll').textContent=tabCount('all').toLocaleString();
+  $('#nDup').textContent=tabCount('duplicates').toLocaleString();
+  $('#nLarge').textContent=tabCount('large').toLocaleString();
+  $('#nEmpty').textContent=tabCount('empty').toLocaleString();
+  $('#nOld').textContent=tabCount('old').toLocaleString();
+  $('#nCopy').textContent=tabCount('copyName').toLocaleString();
+  $('#nSens').textContent=tabCount('sensitive').toLocaleString();
+  $$('#tabs .tab').forEach(function(b){ b.setAttribute('aria-selected', b.dataset.tab===state.tab ? 'true':'false'); });
+  renderTools();
+}
+function renderTools(){
+  var box=$('#tabTools');
+  box.innerHTML='';
+  if(state.tab==='duplicates' && tabCount('duplicates')){
+    var b=document.createElement('button');
+    b.className='btn sm';
+    b.textContent='각 그룹 최신 1개만 남기고 선택';
+    b.onclick=function(){
+      clearSelection();
+      state.findings.duplicates.forEach(function(g){
+        g.files.slice(1).forEach(function(e){ setSelected(e.id,true); });
+      });
+      renderTable(); renderActionbar();
+      toast(state.selCount+'개를 선택했습니다.');
+    };
+    box.appendChild(b);
+  }
+  if(state.tab==='sensitive' && tabCount('sensitive')){
+    var t=document.createElement('span');
+    t.className='note';
+    t.textContent='파일 내용은 표시하지 않습니다';
+    box.appendChild(t);
+  }
+}
+function tabEntries(tab){
+  switch(tab){
+    case 'large': return state.findings.large;
+    case 'empty': return state.findings.empty;
+    case 'old': return state.findings.old;
+    case 'copyName': return state.findings.copyName;
+    case 'sensitive': return state.findings.sensitive.map(function(x){ return x.e; });
+  }
+  return state.entries.slice().sort(function(a,b){ return a.path.localeCompare(b.path,'ko'); });
+}
+function rowHtml(e, note){
+  return '<tr data-id="'+e.id+'" class="'+(isSelected(e.id)?'sel':'')+'">'
+    + '<td class="c-check"><input type="checkbox" data-id="'+e.id+'"'+(isSelected(e.id)?' checked':'')+' aria-label="선택"></td>'
+    + '<td><div class="pname">'+esc(e.name)+'</div><div class="ppath">'+esc(dirOf(e.path)||'.')+'</div></td>'
+    + '<td class="num">'+fmtBytes(e.size)+'</td>'
+    + '<td class="num">'+fmtDate(e.mtime)+'</td>'
+    + '<td class="note">'+(note||'')+'</td>'
+    + '</tr>';
+}
+function tableHead(){
+  return '<thead><tr><th class="c-check"><input type="checkbox" id="selAll" aria-label="전체 선택"></th>'
+    + '<th>파일</th><th class="num" style="text-align:right">크기</th><th class="num" style="text-align:right">수정일</th><th>비고</th></tr></thead>';
+}
+function emptyBlock(title, sub){
+  return '<div class="empty"><strong>'+esc(title)+'</strong>'+esc(sub)+'</div>';
+}
+function renderTable(){
+  var body=$('#tabBody');
+  state.visible=[];
+  if(state.tab==='duplicates'){ renderDuplicates(body); return; }
+  if(state.tab==='sensitive'){ renderSensitive(body); return; }
+  var list=tabEntries(state.tab);
+  if(!list.length){
+    var msg={
+      all:['표시할 파일이 없습니다','폴더를 다시 선택해 주세요.'],
+      large:['대용량 파일이 없습니다','기준을 넘는 파일이 발견되지 않았습니다.'],
+      empty:['빈 파일이 없습니다','0 바이트 파일이 발견되지 않았습니다.'],
+      old:['오래된 파일이 없습니다','기준 기간을 넘긴 파일이 없습니다.'],
+      copyName:['이름 패턴 후보가 없습니다','(1)·복사본·최종 같은 이름이 없습니다.']
+    }[state.tab]||['결과가 없습니다',''];
+    body.innerHTML=emptyBlock(msg[0],msg[1]);
+    return;
+  }
+  var limit=state.page*PAGE;
+  var slice=list.slice(0,limit);
+  state.visible=slice.map(function(e){ return e.id; });
+  var html=slice.map(function(e){
+    var note='';
+    if(state.tab==='large') note='<span class="tag warn">대용량</span>';
+    if(state.tab==='empty') note='<span class="tag">빈 파일</span>';
+    if(state.tab==='old') note=Math.floor((Date.now()-e.mtime)/(365*86400000))+'년 경과';
+    if(state.tab==='copyName') note='<span class="tag warn">이름 패턴</span>';
+    return rowHtml(e,note);
+  }).join('');
+  body.innerHTML='<div class="table-wrap"><table>'+tableHead()+'<tbody>'+html+'</tbody></table></div>'
+    + (list.length>limit ? '<div class="more"><button class="btn sm" id="moreBtn">'+(list.length-limit)+'개 더 보기</button></div>' : '');
+  var mb=$('#moreBtn');
+  if(mb) mb.onclick=function(){ state.page++; renderTable(); };
+  wireSelectAll();
+}
+function renderDuplicates(body){
+  var groups=state.findings.duplicates;
+  if(!groups.length){
+    body.innerHTML=emptyBlock('중복 후보가 없습니다','같은 내용의 파일이 발견되지 않았습니다.');
+    return;
+  }
+  var rows='', shown=0, idx=0;
+  var limit=state.page*PAGE;
+  outer:
+  for(var i=0;i<groups.length;i++){
+    var g=groups[i];
+    if(shown>=limit) break;
+    rows+='<tr class="grp"><td></td><td colspan="4">그룹 '+(i+1)+' · '+g.files.length+'개 · 낭비 '+fmtBytes(g.wasted)
+      + '<span class="gsub">'+(g.mode==='sample'?'표본 비교(대용량)':g.mode==='sha256'?'SHA-256 일치':g.mode==='demo'?'예시 데이터':'빠른 해시 일치')+'</span></td></tr>';
+    for(var j=0;j<g.files.length;j++){
+      if(shown>=limit) break outer;
+      var e=g.files[j];
+      state.visible.push(e.id);
+      rows+=rowHtml(e, j===0?'<span class="tag">최신 · 보존 권장</span>':'<span class="tag hot">중복</span>');
+      shown++;
+    }
+    idx++;
+  }
+  body.innerHTML='<div class="table-wrap"><table>'+tableHead()+'<tbody>'+rows+'</tbody></table></div>'
+    + (tabCount('duplicates')>shown ? '<div class="more"><button class="btn sm" id="moreBtn">더 보기</button></div>' : '');
+  var mb=$('#moreBtn');
+  if(mb) mb.onclick=function(){ state.page++; renderDuplicates(body); };
+  wireSelectAll();
+}
+function renderSensitive(body){
+  var list=state.findings.sensitive;
+  if(!list.length){
+    body.innerHTML=emptyBlock('민감정보 후보가 없습니다','텍스트 파일에서 패턴이 발견되지 않았습니다.');
+    return;
+  }
+  var rows='';
+  list.forEach(function(x){
+    var e=x.e;
+    state.visible.push(e.id);
+    var note=Object.keys(x.hits).map(function(k){ return k+' '+x.hits[k]; }).join(' · ');
+    rows+=rowHtml(e,'<span class="tag warn">'+esc(note)+'</span>');
+  });
+  body.innerHTML='<div class="table-wrap"><table>'+tableHead()+'<tbody>'+rows+'</tbody></table></div>'
+    + '<div class="more"><span class="note">값은 표시하지 않고 건수만 보여줍니다.</span></div>';
+  wireSelectAll();
+}
+function wireSelectAll(){
+  var all=$('#selAll');
+  if(!all) return;
+  var vis=state.visible;
+  var sel=vis.filter(isSelected).length;
+  all.checked = vis.length>0 && sel===vis.length;
+  all.indeterminate = sel>0 && sel<vis.length;
+  all.onchange=function(){
+    vis.forEach(function(id){ setSelected(id, all.checked); });
+    renderTable(); renderActionbar();
+  };
+}
+function renderActionbar(){
+  $('#selCount').textContent=state.selCount.toLocaleString();
+  var ro=state.readOnly || state.demo;
+  $('#quarantineBtn').disabled = ro || state.selCount===0;
+  $('#renameBtn').disabled = ro || state.selCount===0;
+}
+
+/* ---------- file ops ---------- */
+async function exists(dir, name){
+  try{ await dir.getFileHandle(name); return true; }catch(e){ return false; }
+}
+async function uniqueName(dir, name){
+  var dot=name.lastIndexOf('.');
+  var base=dot>0?name.slice(0,dot):name;
+  var extn=dot>0?name.slice(dot):'';
+  var n=name, i=1;
+  while(await exists(dir,n)){
+    i++;
+    n=base+' ('+i+')'+extn;
+    if(i>999) break;
+  }
+  return n;
+}
+async function copyInto(file, dir, name){
+  var fh=await dir.getFileHandle(name,{create:true});
+  var w=await fh.createWritable();
+  try{
+    await file.stream().pipeTo(w);
+  }catch(e){
+    await w.write(await file.arrayBuffer());
+    await w.close();
+  }
+  return fh;
+}
+async function doQuarantine(){
+  var items=selectedEntries();
+  if(!items.length) return;
+  if(state.demo || state.readOnly){ toast('읽기 전용 모드에서는 파일을 옮길 수 없습니다.','err'); return; }
+  var qname='_정리격리_'+stamp();
+  var ok=await ask({
+    title:'격리 폴더로 이동',
+    body:'선택한 <b>'+items.length+'개</b> 파일을 <code>'+esc(qname)+'</code> 폴더로 옮깁니다.<br>'
+      + '삭제가 아니며, 원본 경로는 <code>_격리목록.json</code>에 기록되어 나중에 복원할 수 있습니다.',
+    okText:'옮기기', danger:true
+  });
+  if(!ok) return;
+  setBusy(true,'격리 이동 준비 중…');
+  var n=0, fail=0;
+  var manifest={ tool:APP.name, version:APP.version, createdAt:new Date().toISOString(), items:[] };
+  try{
+    var qroot=await state.root.getDirectoryHandle(qname,{create:true});
+    for(var i=0;i<items.length;i++){
+      var e=items[i];
+      try{
+        var parts=e.path.split('/'); parts.pop();
+        var dest=qroot;
+        for(var p=0;p<parts.length;p++) dest=await dest.getDirectoryHandle(parts[p],{create:true});
+        var name=await uniqueName(dest,e.name);
+        var f=e.file || await e.handle.getFile();
+        await copyInto(f,dest,name);
+        await e.parent.removeEntry(e.name);
+        manifest.items.push({ from:e.path, to:[qname].concat(parts,[name]).join('/'), size:e.size });
+        n++;
+      }catch(err){ fail++; console.warn('quarantine',e.path,err); }
+      if(i%8===0){ setBusy(true,'격리 이동 중… '+(i+1)+'/'+items.length); await tick(); }
+    }
+    var mf=await qroot.getFileHandle('_격리목록.json',{create:true});
+    var w=await mf.createWritable();
+    await w.write(new Blob([JSON.stringify(manifest,null,2)],{type:'application/json'}));
+    await w.close();
+  }catch(err){
+    console.error(err);
+    setBusy(false);
+    toast('격리 폴더를 만들지 못했습니다: '+err.message,'err');
+    return;
+  }
+  setBusy(false);
+  toast(n+'개를 '+qname+'으로 옮겼습니다.'+(fail?' 실패 '+fail+'개':''), fail?'err':'');
+  clearSelection();
+  await scanHandle(state.root);
+}
+async function doRestore(){
+  if(!state.batches.length || state.demo) return;
+  var b=state.batches[state.batches.length-1];
+  var ok=await ask({
+    title:'복원',
+    body:'<code>'+esc(b.name)+'</code>의 <b>'+(b.manifest.items?b.manifest.items.length:0)+'개</b> 파일을 원래 위치로 되돌립니다.<br>'
+      + '같은 이름의 파일이 있으면 이름 뒤에 번호를 붙여 저장합니다.',
+    okText:'복원'
+  });
+  if(!ok) return;
+  setBusy(true,'복원 중…');
+  var n=0, fail=0;
+  var items=b.manifest.items||[];
+  for(var i=0;i<items.length;i++){
+    var it=items[i];
+    try{
+      var toParts=it.to.split('/');
+      var src=b.handle;
+      for(var p=1;p<toParts.length-1;p++) src=await src.getDirectoryHandle(toParts[p]);
+      var fname=toParts[toParts.length-1];
+      var fh=await src.getFileHandle(fname);
+      var f=await fh.getFile();
+      var fromParts=it.from.split('/');
+      var baseName=fromParts.pop();
+      var dest=state.root;
+      for(var q=0;q<fromParts.length;q++) dest=await dest.getDirectoryHandle(fromParts[q],{create:true});
+      var name=await uniqueName(dest,baseName);
+      await copyInto(f,dest,name);
+      await src.removeEntry(fname);
+      n++;
+    }catch(err){ fail++; console.warn('restore',it,fail,err); }
+    if(i%8===0){ setBusy(true,'복원 중… '+(i+1)+'/'+items.length); await tick(); }
+  }
+  setBusy(false);
+  toast(n+'개를 복원했습니다.'+(fail?' 실패 '+fail+'개':''), fail?'err':'');
+  await scanHandle(state.root);
+}
+
+/* ---------- rename ---------- */
+function stripPatterns(name){
+  var s=name;
+  s=s.replace(/\s*\(\d+\)/g,'');
+  s=s.replace(/\s*[-_ ]?(복사본|사본|수정본|최최종|진짜\s*최종|최종)\s*/g,' ');
+  s=s.replace(/\s*_v\d+\s*/gi,' ');
+  s=s.replace(/\s{2,}/g,' ').trim();
+  return s || name;
+}
+function buildRenamePlan(items, opt){
+  var plan=[], idx=0;
+  items.forEach(function(e){
+    idx++;
+    var base=stem(e.name);
+    var extn=(e.name.lastIndexOf('.')>0)?e.name.slice(e.name.lastIndexOf('.')):'';
+    var s=base;
+    if(opt.strip) s=stripPatterns(s);
+    if(opt.find) s=s.split(opt.find).join(opt.repl||'');
+    if(opt.date) s=new Date(e.mtime).getFullYear()
+      + String(new Date(e.mtime).getMonth()+1).padStart(2,'0')
+      + String(new Date(e.mtime).getDate()).padStart(2,'0')+'_'+s;
+    if(opt.num) s=String(idx).padStart(2,'0')+'_'+s;
+    s=s.replace(/\s{2,}/g,' ').trim();
+    plan.push({ e:e, from:e.name, to:(s||base)+extn });
+  });
+  return plan;
+}
+function readRenameOpts(){
+  return {
+    date:$('#rnDate').checked,
+    strip:$('#rnStrip').checked,
+    num:$('#rnNum').checked,
+    find:$('#rnFind').value,
+    repl:$('#rnRepl').value
+  };
+}
+function paintRenamePreview(){
+  var items=selectedEntries().sort(function(a,b){ return a.path.localeCompare(b.path,'ko'); });
+  var plan=buildRenamePlan(items, readRenameOpts());
+  var changed=plan.filter(function(p){ return p.from!==p.to; });
+  $('#rnSub').textContent='선택한 '+items.length+'개 중 '+changed.length+'개의 이름이 바뀝니다.';
+  var rows=plan.slice(0,200).map(function(p){
+    var same=p.from===p.to;
+    return '<tr><td><span class="'+(same?'from':'from')+'">'+esc(p.from)+'</span>'
+      + '<span class="arrow">→</span><span class="to">'+(same?'변경 없음':esc(p.to))+'</span></td></tr>';
+  }).join('');
+  $('#rnPreview').innerHTML='<table><tbody>'+rows+'</tbody></table>';
+  return plan;
+}
+function openRename(){
+  if(state.readOnly || state.demo){ toast('읽기 전용 모드에서는 이름을 바꿀 수 없습니다.','err'); return; }
+  if(!state.selCount){ return; }
+  paintRenamePreview();
+  $('#renameDlg').showModal();
+}
+async function applyRename(){
+  var plan=paintRenamePreview();
+  var items=plan.filter(function(p){ return p.from!==p.to; });
+  if(!items.length){ toast('바뀌는 이름이 없습니다.'); $('#renameDlg').close(); return; }
+  var skipped=0, done=0;
+  setBusy(true,'이름 변경 중…');
+  for(var i=0;i<items.length;i++){
+    var p=items[i];
+    try{
+      if(await exists(p.e.parent,p.to)){ skipped++; continue; }
+      var f=p.e.file || await p.e.handle.getFile();
+      await copyInto(f,p.e.parent,p.to);
+      await p.e.parent.removeEntry(p.from);
+      done++;
+    }catch(err){ skipped++; console.warn('rename',p,err); }
+    if(i%8===0){ setBusy(true,'이름 변경 중… '+(i+1)+'/'+items.length); await tick(); }
+  }
+  setBusy(false);
+  $('#renameDlg').close();
+  toast(done+'개 변경'+(skipped?' · '+skipped+'개 건너뜀(이름 충돌 등)':''), skipped?'err':'');
+  clearSelection();
+  await scanHandle(state.root);
+}
+
+/* ---------- export ---------- */
+function exportFindings(){
+  var rows=[['구분','그룹','경로','파일명','크기(byte)','수정일','비고']];
+  state.findings.duplicates.forEach(function(g,i){
+    g.files.forEach(function(e,j){
+      rows.push(['중복','그룹 '+(i+1),e.path,e.name,e.size,fmtDate(e.mtime),j===0?'최신(보존 권장)':'중복 후보']);
+    });
+  });
+  state.findings.large.forEach(function(e){ rows.push(['대용량','',e.path,e.name,e.size,fmtDate(e.mtime),fmtBytes(e.size)]); });
+  state.findings.empty.forEach(function(e){ rows.push(['빈 파일','',e.path,e.name,e.size,fmtDate(e.mtime),'']); });
+  state.findings.old.forEach(function(e){ rows.push(['오래된','',e.path,e.name,e.size,fmtDate(e.mtime),Math.floor((Date.now()-e.mtime)/(365*86400000))+'년 경과']); });
+  state.findings.copyName.forEach(function(e){ rows.push(['이름 패턴','',e.path,e.name,e.size,fmtDate(e.mtime),'']); });
+  state.findings.sensitive.forEach(function(x){
+    rows.push(['민감정보','',x.e.path,x.e.name,x.e.size,fmtDate(x.e.mtime),Object.keys(x.hits).map(function(k){ return k+' '+x.hits[k]; }).join(' / ')]);
+  });
+  var csv='\uFEFF'+rows.map(function(r){ return r.map(csvCell).join(','); }).join('\r\n');
+  download('kleandesk_정리후보_'+stamp()+'.csv',csv,'text/csv;charset=utf-8');
+}
+function exportAll(){
+  var rows=[['경로','파일명','크기(byte)','수정일']];
+  state.entries.forEach(function(e){ rows.push([e.path,e.name,e.size,fmtDate(e.mtime)]); });
+  var csv='\uFEFF'+rows.map(function(r){ return r.map(csvCell).join(','); }).join('\r\n');
+  download('kleandesk_전체목록_'+stamp()+'.csv',csv,'text/csv;charset=utf-8');
+}
+function exportTree(){
+  var paths=state.entries.map(function(e){ return e.path; }).sort(function(a,b){ return a.localeCompare(b,'ko'); });
+  var lines=['['+state.rootName+'] 파일 '+paths.length+'개',''];
+  paths.forEach(function(p){
+    var depth=p.split('/').length-1;
+    lines.push('  '.repeat(depth)+'· '+p.split('/').pop());
+  });
+  download('kleandesk_폴더구조_'+stamp()+'.txt','\uFEFF'+lines.join('\r\n'));
+}
+
+/* ---------- demo ---------- */
+function loadDemo(){
+  var D=86400000, now=Date.now();
+  var dirs=['01_업무계획','02_예산','03_회의록','04_보고서','05_참고자료','06_개인정보'];
+  var rows=[
+    ['업무계획_2025_최종.hwp',184320,420,'dupA',dirs[0]],
+    ['업무계획_2025_최종 (1).hwp',184320,398,'dupA',dirs[0]],
+    ['업무계획_2025_최종_진짜최종.hwp',184320,210,'dupA',dirs[0]],
+    ['2025_예산안_최종.xlsx',92160,510,'dupB',dirs[1]],
+    ['2025_예산안_최종_수정.hwp',92160,495,'dupB',dirs[1]],
+    ['회의록_2023-03-02.docx',45210,1100,null,dirs[2]],
+    ['회의록_2023-03-09.docx',51200,1080,null,dirs[2]],
+    ['회의록_2024-11-18.docx',61200,120,null,dirs[2]],
+    ['보고서_초안_v2.hwp',220000,300,'dupC',dirs[3]],
+    ['보고서_초안_v2_최종.hwp',220000,88,'dupC',dirs[3]],
+    ['참고자료_백업.zip',314572800,900,null,dirs[4]],
+    ['교육영상_원본.mp4',1073741824,700,null,dirs[4]],
+    ['빈파일.txt',0,30,null,dirs[4]],
+    ['빈파일_복사본.txt',0,28,null,dirs[4]],
+    ['개인정보_명단.csv',18200,150,null,dirs[5],{'주민등록번호':2,'휴대전화':5}],
+    ['연락처_정리.txt',6400,60,null,dirs[5],{'휴대전화':11}],
+    ['비밀번호_메모.txt',2100,40,null,dirs[5],{'이메일':3}],
+    ['사업계획서_최종.hwp',301000,240,'dupD',dirs[0]],
+    ['사업계획서_최종_복사본.hwp',301000,238,'dupD',dirs[0]],
+    ['예산집행내역_2022.xlsx',88000,1500,null,dirs[1]],
+    ['예산집행내역_2021.xlsx',87000,1850,null,dirs[1]],
+    ['회의자료_2022-12-01.pptx',1250000,1420,null,dirs[2]],
+    ['보고서_최종본.pdf',480000,600,null,dirs[3]],
+    ['보고서_최종본 (2).pdf',480000,590,null,dirs[3]],
+    ['참고_링크.lnk',1200,800,null,dirs[4]],
+    ['메모.txt',800,5,null,dirs[4]]
+  ];
+  var entries=rows.map(function(r,i){
+    return {
+      id:'d'+i, handle:null, parent:null,
+      path:r[4]+'/'+r[0], name:r[0], size:r[1], mtime:now-r[2]*D,
+      file:null, dupKey:r[3], hits:r[5]||null
+    };
+  });
+  state.demo=true; state.root=null; state.rootName='예시 폴더 (데모)';
+  state.readOnly=true; state.entries=entries;
+  state.opts.sensitive=true;
+  $('#optSens').checked=true;
+  state.byId=indexEntries(entries);
+  state.hashCache={}; state.batches=[]; clearSelection();
+  showWorkspace();
+  updateFolderBar();
+  return runAnalysis().then(function(){ toast('예시 화면입니다. 실제 파일은 읽지 않습니다.'); });
+}
+
+/* ---------- events ---------- */
+function bind(){
+  $('#pickBtn').onclick=async function(){
+    if(window.showDirectoryPicker){
+      try{
+        var h=await window.showDirectoryPicker({ id:'kleandesk', mode:'readwrite' });
+        await scanHandle(h);
+        return;
+      }catch(e){
+        if(e && e.name==='AbortError') return;
+        console.warn('directory picker',e);
+        toast('이 브라우저에서는 폴더 쓰기 권한을 받을 수 없어 읽기 전용으로 엽니다.');
+      }
+    }
+    $('#fallbackInput').click();
+  };
+  $('#demoBtn').onclick=loadDemo;
+  $('#repickBtn').onclick=function(){ $('#pickBtn').click(); };
+  $('#rescanBtn').onclick=function(){
+    if(state.demo){ loadDemo(); return; }
+    if(state.root){ scanHandle(state.root); }
+    else { toast('읽기 전용으로 연 폴더는 다시 스캔하려면 폴더를 다시 선택해 주세요.'); }
+  };
+  $('#restoreBtn').onclick=doRestore;
+  $('#fallbackInput').onchange=function(e){ scanFiles(e.target.files); e.target.value=''; };
+
+  $('#tabs').onclick=function(e){
+    var b=e.target.closest('.tab');
+    if(!b) return;
+    state.tab=b.dataset.tab;
+    state.page=1;
+    renderTabs(); renderTable();
+  };
+  $('#tabBody').onchange=function(e){
+    var cb=e.target.closest('input[type=checkbox][data-id]');
+    if(!cb) return;
+    setSelected(cb.dataset.id, cb.checked);
+    var tr=cb.closest('tr');
+    if(tr) tr.classList.toggle('sel', cb.checked);
+    renderActionbar();
+    var all=$('#selAll');
+    if(all){
+      var sel=state.visible.filter(isSelected).length;
+      all.checked=state.visible.length>0 && sel===state.visible.length;
+      all.indeterminate=sel>0 && sel<state.visible.length;
+    }
+  };
+
+  $('#quarantineBtn').onclick=doQuarantine;
+  $('#renameBtn').onclick=openRename;
+  $('#rnApply').onclick=applyRename;
+  ['rnDate','rnStrip','rnNum','rnFind','rnRepl'].forEach(function(id){
+    var el=$('#'+id);
+    el.addEventListener('input', function(){ if($('#renameDlg').open) paintRenamePreview(); });
+    el.addEventListener('change', function(){ if($('#renameDlg').open) paintRenamePreview(); });
+  });
+
+  $('#exportBtn').onclick=function(){ $('#exportDlg').showModal(); };
+  $('#expFindings').onclick=exportFindings;
+  $('#expAll').onclick=exportAll;
+  $('#expTree').onclick=exportTree;
+
+  $('#optYears').onchange=function(){ state.opts.oldYears=+this.value; runAnalysis(); };
+  $('#optLarge').onchange=function(){ state.opts.largeMB=+this.value; runAnalysis(); };
+  $('#optCopy').onchange=function(){ state.opts.copyNames=this.checked; runAnalysis(); };
+  $('#optSens').onchange=function(){ state.opts.sensitive=this.checked; runAnalysis(); };
+
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){ /* dialogs close natively */ }
+  });
+}
+
+bind();
+var qs=new URLSearchParams(location.search);
+if(qs.get('demo')==='1'){
+  loadDemo().then(function(){
+    var t=qs.get('tab');
+    if(t && document.querySelector('.tab[data-tab="'+t+'"]')){
+      state.tab=t; state.page=1; renderTabs(); renderTable();
+    }
+  });
+}
+})();
+</script>
+</body>
+</html>
