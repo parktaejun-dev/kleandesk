@@ -65,8 +65,9 @@ AI가 문서를 정리하고 업무를 자동화하는 시대에도, 획일적�
    - `.zip` 내부 스크립트 반입이 차단되는 환경에서는 `업무망_파일정리도우미_v1.0_단일파일_bat변경후실행.txt`를 반입한 뒤, 내부망 PC에서 확장자만 `.txt` -> `.bat`으로 변경해 실행합니다.
 3) **웹 버전 (`.html` 단일 파일)**
    - `docs/kleandesk-web.html`을 열면 설치 없이 브라우저에서 바로 실행됩니다. 홈페이지의 **웹 버전 열기**와 같습니다.
-4) **엑셀 정리 템플릿 (`.xlsx` 무매크로)**
-   - `docs/KleanDesk_folder_cleanup_template.xlsx` — VBA 매크로와 외부 네트워크 연결이 없는 Power Query 템플릿입니다. 설정 시트에 폴더 경로를 입력하고 새로 고침하면 폴더를 직접 스캔해 대용량·오래됨·빈 파일·이름중복/버전패턴을 자동 판정합니다. 자동 이동 없이 분석·정리계획용으로 사용합니다.
+4) **엑셀 정리 템플릿 생성기 (`.xlsx` 무매크로)**
+   - `docs/kleandesk-excel-generator.html` — 정리할 폴더 경로를 입력하면 그 경로를 쿼리에 직접 내장한 Power Query `.xlsx`를 생성합니다. 셀에서 경로를 다시 읽지 않아 Formula Firewall 충돌을 피합니다. 대용량·오래됨·빈 파일·이름중복/버전패턴을 자동 판정하며, 자동 이동 없이 분석·정리계획용입니다.
+   - `docs/KleanDesk_folder_cleanup_template.xlsx`는 `C:\Users\Public\Documents` 기본 경로 샘플입니다. 실제 사용은 생성기를 권장합니다.
 
 ---
 
